@@ -32,10 +32,10 @@ export default function LoadingIntro({ onComplete }: { onComplete: () => void })
                 key={i}
                 className="loading-particle"
                 style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 3}s`,
-                  animationDuration: `${2 + Math.random() * 3}s`,
+                  left: `${(i * 37 + 7) % 100}%`,
+                  top: `${(i * 63 + 21) % 100}%`,
+                  animationDelay: `${(i * 0.73) % 3}s`,
+                  animationDuration: `${2 + (i * 0.41) % 3}s`,
                 }}
               />
             ))}
@@ -69,10 +69,11 @@ export default function LoadingIntro({ onComplete }: { onComplete: () => void })
               }}
             >
               <Image
-                src="/profile.png"
+                src="/zhico-itera.webp"
                 alt="Zhico Pradita"
                 fill
-                className="object-cover object-[center_20%]"
+                className="object-cover object-top"
+                sizes="(min-width: 768px) 220px, 180px"
                 priority
               />
             </motion.div>

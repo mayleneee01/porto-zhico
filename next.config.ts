@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
+  outputFileTracingExcludes: {
+    "/*": ["./WhatsApp*.zip", "./.env*", "./.local-data/**"],
+  },
 
   typescript: {
     ignoreBuildErrors: true,

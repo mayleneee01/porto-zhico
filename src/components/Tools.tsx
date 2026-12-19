@@ -1,76 +1,94 @@
-'use client';
-
+import preview from '@/lib/portfolio-preview.json';
+import type { PortfolioEntry } from '@/lib/portfolio-entry';
+import type { Tool } from '@/generated/prisma';
+import type { CSSProperties } from 'react';
+import Image from 'next/image';
+import { icons, Terminal } from 'lucide-react';
 import FadeIn from './FadeIn';
-import * as Icons from 'lucide-react';
-import { Tool } from '@/generated/prisma';
+import SectionTitle from './SectionTitle';
 
-export default function Tools({ tools = [] }: { tools?: Tool[] }) {
-  if (!tools || tools.length === 0) return null;
+// Local Simple Icons 16.41.0 vectors and three marks from the original portfolio.
+// Match the original asset IDs so new admin uploads still take precedence.
+const brands: Record<string, [string, string]> = {
+  python: ['python', '#4387be'],
+  burpsuite: ['burpsuite', '#ff763e'],
+  wireshark: ['wireshark', '#489adf'],
+  bash: ['gnubash', '#55b66b'],
+  zapowasp: ['zap', '#5993df'],
+  nmap: ['nmap.png', '#57a5c9'],
+  ciscopackettracer: ['cisco', '#10acd7'],
+  vscodium: ['vscodium', '#4893d8'],
+  parrotos: ['parrotsecurity', '#1bbad2'],
+  metasploit: ['metasploit', '#379adf'],
+  sqlmap: ['sqlmap.png', '#ef4753'],
+  wazuh: ['wazuh.webp', '#458af0'],
+  openvpn: ['openvpn', '#f88423'],
+};
 
-  const renderIcon = (iconVal: string | null, name: string) => {
-    if (!iconVal) return <Icons.Terminal size={20} />;
-
-    const isImageUrl =
-      iconVal.startsWith('http://') ||
-      iconVal.startsWith('https://') ||
-      iconVal.startsWith('/') ||
-      iconVal.startsWith('data:');
-
-    if (isImageUrl) {
-      return (
-        <img
-          src={iconVal}
-          alt={name}
-          className="w-full h-full object-contain"
-        />
-      );
-    }
-
-    const IconComponent = (Icons as unknown as Record<string, React.ComponentType<any>>)[iconVal];
-    return IconComponent ? <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" /> : <Icons.Terminal className="w-4 h-4 sm:w-5 sm:h-5" />;
-  };
-
+function ToolMark({ tool }: { tool: PortfolioEntry<Tool> }) {
+  const brand = brands[tool.name.toLowerCase().replace(/[^a-z0-9]/g, '')];
+  const icon = tool.icon ?? '';
+  if (brand && (!icon || preview.tool.some(item => item.name === tool.name && item.icon === icon))) {
+    const [file, color] = brand;
+    return (
+      <span className="tool-mark" style={{ '--brand': color } as CSSProperties}>
+        {file.includes('.')
+          ? <Image src={'/tools/' + file} width={36} height={36} alt="" unoptimized />
+          : <i style={{ maskImage: 'url(/tools/' + file + '.svg)' }} />}
+      </span>
+    );
+  }
+  const Icon = icons[icon as keyof typeof icons] || Terminal;
   return (
-    <section id="tools" className="py-16 md:py-20 relative z-10 overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 max-w-6xl mb-8 md:mb-12">
-        <FadeIn direction="up">
-          <h2 className="text-2xl md:text-4xl font-bold tracking-wider text-center font-[family-name:var(--font-cyber)]" style={{ color: 'var(--text-primary)' }}>
-            TOOLS & SOFTWARE
-          </h2>
-          <p className="text-center mt-2 md:mt-3 tracking-widest text-[11px] md:text-xs uppercase" style={{ color: 'var(--text-tertiary)' }}>
-            Frequently used in my workflow
-          </p>
-        </FadeIn>
-      </div>
+    <span className="tool-mark">
+      {/^(https?:|data:|\/)/.test(icon)
+        ? <Image width={36} height={36} unoptimized src={icon} alt="" />
+        : <Icon size={26} />}
+    </span>
+  );
+}
 
-      <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <FadeIn direction="up" delay={0.2}>
-          <div className="pb-6">
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5 md:gap-x-6 md:gap-y-4">
-              {tools.map((tool, i) => (
-                <div
-                  key={`${tool.id}-${i}`}
-                  className="flex items-center gap-2.5 sm:gap-3 md:gap-4 px-3 py-2.5 sm:px-4 sm:py-3 md:px-5 md:py-3.5 rounded-xl transition-all duration-300 cursor-default group min-w-0 overflow-hidden"
-                  style={{ background: 'var(--tools-card-bg)', border: '1px solid var(--tools-card-border)' }}
-                  title={tool.name}
-                >
-                  <div
-                    className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 opacity-80 group-hover:opacity-100 transition-opacity shrink-0"
-                    style={{ color: 'var(--text-primary)' }}
-                  >
-                    {renderIcon(tool.icon, tool.name)}
-                  </div>
-                  <span
-                    className="text-xs sm:text-sm md:text-base font-medium tracking-wide truncate min-w-0 block transition-colors duration-300"
-                    style={{ color: 'var(--tools-text)' }}
-                  >
-                    {tool.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </FadeIn>
+const categories = [
+  { title: 'Security testing', names: ['burpsuite', 'zapowasp', 'owaspzap', 'metasploit', 'sqlmap', 'nmap'] },
+  { title: 'Network & monitoring', names: ['wireshark', 'wazuh', 'ciscopackettracer', 'openvpn'] },
+  { title: 'Development & systems', names: ['python', 'vscodium', 'bash', 'parrotos'] },
+  { title: 'Other tools', names: [] },
+];
+
+function categoryOf(name: string) {
+  const key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return categories.find(group => group.names.includes(key)) ?? categories[categories.length - 1];
+}
+
+export default function Tools({ tools }: { tools: PortfolioEntry<Tool>[] }) {
+  if (!tools.length) return null;
+  const groups = new Map<string, typeof tools>();
+  for (const tool of tools) {
+    const title = tool.category || categoryOf(tool.name).title;
+    if (!groups.has(title)) groups.set(title, []);
+    groups.get(title)!.push(tool);
+  }
+  return (
+    <section id="tools" className="chapter">
+      <div className="content-width">
+        <SectionTitle>Tools &amp; software</SectionTitle>
+        <div className="tool-grid">
+          {Array.from(groups, ([title, entries]) => {
+            return (
+              <FadeIn key={title}>
+                <h3>{title}</h3>
+                <ul>
+                  {entries.map(tool => (
+                    <li key={tool.id}>
+                      <ToolMark tool={tool} />
+                      {tool.name}
+                    </li>
+                  ))}
+                </ul>
+              </FadeIn>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

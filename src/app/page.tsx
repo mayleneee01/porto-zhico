@@ -10,36 +10,38 @@ import Contact from '@/components/Contact';
 import PageWrapper from '@/components/PageWrapper';
 import { prisma } from '@/lib/prisma';
 
-// Next.js will build this page statically. On-demand revalidation (revalidatePath)
-// inside admin actions will automatically regenerate the page whenever database content changes.
+export const dynamic = "force-dynamic";
+async function getPortfolio() {
+  if (!process.env.DATABASE_POSTGRES_PRISMA_URL) {
+    const { default: preview } = await import('@/lib/portfolio-preview.json');
+    return { ...preview, project: preview.project.map(row => ({...row, category: ""})), tool: preview.tool.map(row => ({...row, category: ""})) };
+  }
+
+  const query = { orderBy: { order: 'asc' } } as const;
+  const [skill, project, certification, experience, tool] = await Promise.all([
+    prisma.skill.findMany(query),
+    prisma.project.findMany(query),
+    prisma.certification.findMany(query),
+    prisma.experience.findMany(query),
+    prisma.tool.findMany(query),
+  ]);
+  return { skill, project, certification, experience, tool };
+}
 
 export default async function Home() {
-  const [skills, projects, certifications, experiences, tools] = await Promise.all([
-    prisma.skill.findMany({ orderBy: { order: 'asc' } }).catch(async () => {
-      try {
-        await prisma.$executeRawUnsafe(`ALTER TABLE "Skill" ADD COLUMN IF NOT EXISTS "category" TEXT NOT NULL DEFAULT 'OTHER SKILLS';`);
-        return await prisma.skill.findMany({ orderBy: { order: 'asc' } });
-      } catch {
-        return [];
-      }
-    }),
-    prisma.project.findMany({ orderBy: { order: 'asc' } }).catch(() => []),
-    prisma.certification.findMany({ orderBy: { order: 'asc' } }).catch(() => []),
-    prisma.experience.findMany({ orderBy: { order: 'asc' } }).catch(() => []),
-    prisma.tool.findMany({ orderBy: { order: 'asc' } }).catch(() => []),
-  ]);
+  const { skill, project, certification, experience, tool } = await getPortfolio();
 
   return (
     <PageWrapper>
-      <main className="min-h-screen font-sans flex flex-col pb-28 md:pb-0" style={{ color: 'var(--text-primary)', WebkitFontSmoothing: 'antialiased' }}>
+      <main className="portfolio overflow-x-clip min-h-screen font-sans flex flex-col pb-28 md:pb-0" style={{ color: 'var(--text-primary)', WebkitFontSmoothing: 'antialiased' }}>
         <Navbar />
         <Hero />
         <About />
-        <Skills skills={skills} />
-        <Tools tools={tools} />
-        <Projects projects={projects} />
-        <Experience experiences={experiences} />
-        <Certifications certs={certifications} />
+        <Skills skills={skill} />
+        <Tools tools={tool} />
+        <Projects projects={project} />
+        <Experience experiences={experience} />
+        <Certifications certs={certification} />
         <Contact />
         
         <footer className="py-8 text-center" style={{ borderTop: '1px solid var(--footer-border)' }}>

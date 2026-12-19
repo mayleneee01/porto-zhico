@@ -1,93 +1,64 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea/dnd';
+import { useOptimistic, useState, useTransition, type ReactNode } from 'react';
+import { DragDropContext, Droppable, Draggable, type DropResult } from '@hello-pangea/dnd';
 import { reorderItems } from '@/app/admin/actions';
-import { GripVertical } from 'lucide-react';
+import type { Section } from '@/app/admin/sections';
+import { GripVertical, ChevronUp, ChevronDown } from 'lucide-react';
 
-interface DraggableListProps<T extends { id: string; order: number }> {
+interface Props<T extends { id: string }> {
   items: T[];
-  model: 'Experience' | 'Project' | 'Certification' | 'Skill' | 'Tool';
-  renderItem: (item: T, index: number) => React.ReactNode;
+  model: Section;
+  renderItem: (item: T) => ReactNode;
 }
 
-export default function DraggableList<T extends { id: string; order: number }>({
-  items: initialItems,
-  model,
-  renderItem,
-}: DraggableListProps<T>) {
-  const [items, setItems] = useState(initialItems);
-  const [isSaving, setIsSaving] = useState(false);
+export default function DraggableList<T extends { id: string }>({ items, model, renderItem }: Props<T>) {
+  const [ordered, setOrdered] = useOptimistic(items);
+  const [pending, startTransition] = useTransition();
+  const [error, setError] = useState(false);
 
-  useEffect(() => {
-    setItems(initialItems);
-  }, [initialItems]);
+  function onDragEnd({ source, destination }: DropResult) {
+    if (!destination || source.index === destination.index || pending) return;
+    move(source.index, destination.index);
+  }
 
-  const onDragEnd = async (result: DropResult) => {
-    if (!result.destination) return;
-    
-    const sourceIndex = result.source.index;
-    const destinationIndex = result.destination.index;
-    
-    if (sourceIndex === destinationIndex) return;
-
-    const newItems = Array.from(items);
-    const [reorderedItem] = newItems.splice(sourceIndex, 1);
-    newItems.splice(destinationIndex, 0, reorderedItem);
-
-    // Update optimistic state
-    setItems(newItems);
-    setIsSaving(true);
-
-    try {
-      // Create ordered list of IDs and their new order index
-      const orderedUpdates = newItems.map((item, index) => ({
-        id: item.id,
-        order: index,
-      }));
-      
-      await reorderItems(model, orderedUpdates);
-    } catch (error) {
-      console.error('Failed to save order', error);
-      // Revert on failure
-      setItems(initialItems);
-    } finally {
-      setIsSaving(false);
-    }
-  };
+  function move(from: number, to: number) {
+    const next = [...ordered];
+    next.splice(to, 0, ...next.splice(from, 1));
+    startTransition(async () => {
+      setError(false);
+      setOrdered(next);
+      try {
+        await reorderItems(model, next.map(({ id }, order) => ({ id, order })));
+      } catch {
+        setError(true);
+      }
+    });
+  }
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-      <Droppable droppableId={`${model}-list`}>
-        {(provided) => (
-          <div
-            {...provided.droppableProps}
-            ref={provided.innerRef}
-            className={`space-y-4 ${isSaving ? 'opacity-70 pointer-events-none' : ''}`}
-          >
-            {items.map((item, index) => (
-              <Draggable key={item.id} draggableId={item.id} index={index}>
-                {(provided, snapshot) => (
-                  <div
-                    ref={provided.innerRef}
-                    {...provided.draggableProps}
-                    className={`flex items-start gap-2 ${snapshot.isDragging ? 'z-50' : ''}`}
-                  >
-                    <div 
-                      {...provided.dragHandleProps} 
-                      className="mt-4 p-2 text-gray-500 hover:text-white cursor-grab active:cursor-grabbing rounded hover:bg-white/10 transition-colors"
-                    >
-                      <GripVertical size={20} />
+      {error && <p role="alert">Could not save order. Refresh and try again.</p>}
+      <Droppable droppableId={model}>
+        {provided => (
+          <div {...provided.droppableProps} ref={provided.innerRef} aria-busy={pending}>
+            {ordered.map((item, index) => (
+              <Draggable key={item.id} draggableId={item.id} index={index} isDragDisabled={pending}>
+                {(drag, state) => (
+                  <div ref={drag.innerRef} {...drag.draggableProps} className="item-row" data-dragging={state.isDragging}>
+                    <div {...drag.dragHandleProps} className="grip" aria-label={'Move item ' + (index + 1)}>
+                      <GripVertical size={18} />
                     </div>
-                    <div className="flex-grow">
-                      {renderItem(item, index)}
+                    <div className="order-buttons">
+                      <button disabled={pending || index === 0} aria-label={`Move item ${index + 1} up`} onClick={() => move(index, index - 1)}><ChevronUp size={16} /></button>
+                      <button disabled={pending || index === ordered.length - 1} aria-label={`Move item ${index + 1} down`} onClick={() => move(index, index + 1)}><ChevronDown size={16} /></button>
                     </div>
+                    {renderItem(item)}
                   </div>
                 )}
               </Draggable>
             ))}
             {provided.placeholder}
-            {items.length === 0 && <p className="text-gray-500">No entries found.</p>}
           </div>
         )}
       </Droppable>

@@ -1,47 +1,63 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowUpRight, ChevronRight, FolderKanban } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
-import { FolderKanban, Award, Briefcase, Code2 } from 'lucide-react';
+import preview from '@/lib/portfolio-preview.json';
+import { sections } from './sections';
 
 export const revalidate = 0;
 
-export default async function AdminDashboard() {
-  const [projectsCount, certsCount, expCount, skillsCount] = await Promise.all([
-    prisma.project.count(),
-    prisma.certification.count(),
-    prisma.experience.count(),
-    prisma.skill.count(),
+async function overview() {
+  if (!process.env.DATABASE_POSTGRES_PRISMA_URL) {
+    return {
+      counts: { Project: preview.project.length, Certification: preview.certification.length,
+        Experience: preview.experience.length, Skill: preview.skill.length, Tool: preview.tool.length },
+      projects: preview.project.slice(0, 4),
+    };
+  }
+  const [Project, Certification, Experience, Skill, Tool, projects] = await Promise.all([
+    prisma.project.count(), prisma.certification.count(), prisma.experience.count(),
+    prisma.skill.count(), prisma.tool.count(),
+    prisma.project.findMany({ orderBy: { order: 'asc' }, take: 4,
+      select: { id: true, title: true, techStack: true, image: true } }),
   ]);
+  return { counts: { Project, Certification, Experience, Skill, Tool }, projects };
+}
 
-  const stats = [
-    { name: 'Total Projects', count: projectsCount, icon: FolderKanban },
-    { name: 'Certifications', count: certsCount, icon: Award },
-    { name: 'Experiences', count: expCount, icon: Briefcase },
-    { name: 'Skills', count: skillsCount, icon: Code2 },
-  ];
-
+export default async function AdminDashboard() {
+  const { counts, projects } = await overview();
   return (
-    <div>
-      <h1 className="text-3xl font-bold mb-8 tracking-wider">DASHBOARD OVERVIEW</h1>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {stats.map((stat) => (
-          <div key={stat.name} className="glass p-6 rounded-xl flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-              <stat.icon size={24} className="text-white" />
-            </div>
-            <div>
-              <p className="text-sm text-gray-400 font-medium">{stat.name}</p>
-              <p className="text-2xl font-bold text-white">{stat.count}</p>
-            </div>
-          </div>
-        ))}
+    <>
+      <div className="page-bar">
+        <h1>Overview</h1>
+        <Link className="solid" href="/" target="_blank">View site <ArrowUpRight size={17} /></Link>
       </div>
-      
-      <div className="mt-12 glass p-8 rounded-2xl">
-        <h2 className="text-xl font-bold mb-4">Welcome to your Portfolio Admin!</h2>
-        <p className="text-gray-400">
-          Use the sidebar to navigate to different sections and manage your content. Changes made here will instantly reflect on your public portfolio website.
-        </p>
+      {!process.env.DATABASE_POSTGRES_PRISMA_URL && <p className="notice">Read-only preview · Database not connected</p>}
+      <div className="overview-grid">
+        <div className="panel">
+          <h2>Portfolio content</h2>
+          {Object.entries(sections).map(([key, section]) => (
+            <Link className="overview-row" key={key} href={section.path}>
+              <section.icon size={20} />
+              <span>{section.title}</span>
+              <strong>{counts[key as keyof typeof counts]}</strong>
+              <ChevronRight size={16} />
+            </Link>
+          ))}
+        </div>
+        <div className="panel">
+          <h2>Selected projects</h2>
+          {projects.map(project => (
+            <Link href={'/admin/projects?edit=' + encodeURIComponent(project.id)} key={project.id} className="overview-row">
+              {project.image ? <Image src={project.image} alt="" width={56} height={44} /> : <FolderKanban size={20} />}
+              <span>{project.title}<small>{project.techStack}</small></span>
+              <ChevronRight size={16} />
+            </Link>
+          ))}
+          {!projects.length && <p>No projects yet.</p>}
+          <Link className="text-link" href="/admin/projects">Manage projects <ArrowUpRight size={16} /></Link>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

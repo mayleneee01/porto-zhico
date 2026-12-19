@@ -1,0 +1,390 @@
+{
+  "tool": [
+    {
+      "id": "cmw43whyo0000ju08k43iooxh",
+      "name": "Python",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/python-emblem-p9VVjWXgTqRkb2lq2U5p7H5KXipslw.png"
+    },
+    {
+      "id": "cmw4l6wsl0000jr08tc35czvb",
+      "name": "Burp Suite",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/burp-suite-community-edition-a1zU13eiJ9sxvhMc4ZaL7frUuwPGhL.svg"
+    },
+    {
+      "id": "cmw4lbys20001jr085r3wsvsk",
+      "name": "Wireshark",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/wireshark_104082-MQeZXL21ngqbiAcIBEyTOh8QZzzj78.webp"
+    },
+    {
+      "id": "cmw4lcvr30002jr084h26vmbz",
+      "name": "Bash",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/bash-1-logo-3C7tZ67cnh13lOgh8DcIQEYqn6F5DQ.png"
+    },
+    {
+      "id": "cmw4ldd690000kz073kpojvs1",
+      "name": "ZAP OWASP",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/logo-3LuZHDEKwFzpjJT9TI59dSPEn2rgXK.png"
+    },
+    {
+      "id": "cmw4ldrox0000jv07lsfpm394",
+      "name": "NMAP",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/tm3lbfuxcj0g-vhDhkpOcWDuj2VR9lZmx7Rp4AG1N7h.png"
+    },
+    {
+      "id": "cmw4lqg2m0000jp07w84klfyu",
+      "name": "Cisco Packet Tracer",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/cisco-packet-tracer-mQ7f1XnjVo3EfhuhnoUFyGeMXNbX4V.png"
+    },
+    {
+      "id": "cmw4lqwqb0001jp07hf2mge4m",
+      "name": "VSCodium",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/codium-icon-AoovqHOHMWTzzGzzvPcv1cnkQ9pliL.webp"
+    },
+    {
+      "id": "cmw4lr8wu0003jr08829nm0lh",
+      "name": "Parrot OS",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/images-xLx2vaMfSey2ZAID2H6bqtTmSIul7Y.jpeg"
+    },
+    {
+      "id": "cmw4lrlw70004jr08uoymukg0",
+      "name": "Metasploit",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/metasploit-auDe1RUJyTyyJMd14HeiRDHh6SPnYy.jpg"
+    },
+    {
+      "id": "cmw4lrxgf0000jr08hmxcrkzu",
+      "name": "SQLmap",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/images-ZD4N3G44BGQDii1AsVAuy4FxXqJciY.png"
+    },
+    {
+      "id": "cmw4lscr40001jr08mtdcyok0",
+      "name": "Wazuh",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/multi-site-implementation-logo-edpRr3jqZ3i17imMktkUvFTqchnI1n.webp"
+    },
+    {
+      "id": "cmw4lsvka0005jr08mz4r1qvr",
+      "name": "Open VPN",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/openvpn_104297-PuF6qzCPbCjfaB7BnVLttxf58dZKzv.webp"
+    }
+  ],
+  "experience": [
+    {
+      "id": "cmr6f9wua0003js04beo46a9n",
+      "position": "CEO & Founder",
+      "company": "Maylene.code",
+      "date": "July 2026 - Present",
+      "description": "Founded and lead Maylene.code, an educational platform combining cybersecurity and multi-language programming courses.",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/114880-NCljNk53ley8nkOvUI1QfgPk8ce0gn.png",
+      "category": "professional",
+      "gpa": null
+    },
+    {
+      "id": "cmsw3ziun0000l504q66067xf",
+      "position": "Freelance Full Stack Developer",
+      "company": "SKY HAUS",
+      "date": "August 2026 - August 2026",
+      "description": "Spearheaded the end-to-end development and deployment of a cloud-based Point of Sale (POS) and management system for a retail cafe business. Collaborated directly with the client to gather requirements, translating them into a secure, role-based platform (Admin/Cashier) that streamlined their daily operations, inventory management, and financial reporting.",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/chatgpt-image-29-jul-2026-17-17-32-1-WCiudVqBAzT6tWu8cI5VFoGvvGa4o0.png",
+      "category": "professional",
+      "gpa": null
+    },
+    {
+      "id": "cmr6f440x0000js04lwdkyvld",
+      "position": "SOC Analyst",
+      "company": " Zivratech",
+      "date": "May 2026 - Juny 2026",
+      "description": "Built a full SOC monitoring homelab using Wazuh SIEM, simulating real-world attacks mapped to MITRE ATT&CK and generating formal incident reports with IoC tables and timelines.",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/121818-1TMmwdbK3WSElCKAqCgZZFih95WAtf.jpg",
+      "category": "professional",
+      "gpa": null
+    },
+    {
+      "id": "cmr6f4n0y0001js04zyeec3dw",
+      "position": "Incident Responder",
+      "company": " Zivratech",
+      "date": "May 2026 - Juny 2026",
+      "description": "Developed a custom phishing email analysis tool with VirusTotal API integration and conducted incident response simulation for a phishing attack scenario.",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/121818.jpg",
+      "category": "professional",
+      "gpa": null
+    },
+    {
+      "id": "cmr6f5vjo0002js048h53lfyl",
+      "position": "Freelance (Pentester)",
+      "company": "Cafe'in",
+      "date": "July 2026 - July 2026",
+      "description": "Performed black box penetration testing on a web application, identifying critical authentication vulnerabilities through source code review and manual exploitation.",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/121944.jpg",
+      "category": "professional",
+      "gpa": null
+    },
+    {
+      "id": "cmr6f6hai0000l804dpwm2vvn",
+      "position": "Freelance (Pentester)",
+      "company": "RuangWarta",
+      "date": "July 2026 - July 2026",
+      "description": "Conducted black box penetration test on a news portal web application, discovering a critical hardcoded credential vulnerability (CVSS 9.8) via client-side source analysis.",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/121946-B2t1LnbtqPIziTVm8mo8AzD9ZkCmQw.jpg",
+      "category": "professional",
+      "gpa": null
+    },
+    {
+      "id": "cmr6f15iv0001l504v0doyi9n",
+      "position": "Freelance (Pentester)",
+      "company": "BudiShop",
+      "date": "Jan 2026",
+      "description": "Provided freelance security consulting including black box penetration testing and vulnerability reporting for client web applications, following OWASP methodology.",
+      "icon": null,
+      "category": "professional",
+      "gpa": null
+    },
+    {
+      "id": "cmr6ewxtg0000l504eryypr6p",
+      "position": "Head of Development Division",
+      "company": "Scout Movement",
+      "date": "July 2023 - July 2025",
+      "description": "led the development division within a Scout Movement organization, designing training programs and leadership regeneration strategies to support long-term organizational growth.",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/zvkpnrw4z4b3yqdlvx62iguh-peuzqBzdmUqNa1U4Rf0VcGBSvUEeVQ.webp",
+      "category": "organization",
+      "gpa": null
+    },
+    {
+      "id": "cmrkjwjfc0000kz04j4qgyuab",
+      "position": "Bachelor of Informatics Engineering",
+      "company": "SUMATERA INSTITUTE OF TECHNOLOGY ",
+      "date": "July 2025 - Present",
+      "description": "Lampung Selatan, Lampung",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/122045-0n9HFe7lXLclLbXtsyinmo9OjV09Z8.png",
+      "category": "education",
+      "gpa": "3.04 / 4.00"
+    },
+    {
+      "id": "cmrkdxvgh0000l404ifuezo0h",
+      "position": "High School Graduate",
+      "company": "SMA NEGERI 1 GUNUNG AGUNG",
+      "date": "July 2022 - May 2025",
+      "description": "Tulang Bawang Barat, Lampung",
+      "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/121515.jpg",
+      "category": "education",
+      "gpa": "85,45 / 100"
+    }
+  ],
+  "certification": [
+    {
+      "id": "cmr5xim9e0000js04h26fkqzc",
+      "name": "Google Cybersecurity Certificate",
+      "issuer": "Issued Jun",
+      "date": "2026",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/Screenshot_20260704_123436.png",
+      "url": "https://www.credly.com/badges/9d308ea4-af58-4da3-828c-e3aa448fca92",
+      "category": "certification"
+    },
+    {
+      "id": "cmr5xxz0n0001jy04rv7ys1vh",
+      "name": "Certified Junior Web Application Penetration Tester",
+      "issuer": "Issued Mar",
+      "date": "2026",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/Screenshot_20260704_124728.png",
+      "url": "Credential ID ECR-02554",
+      "category": "certification"
+    },
+    {
+      "id": "cmr5y17j10000k00498uhl0ib",
+      "name": "ISC2 Cyber Security Certificate",
+      "issuer": "Issued Feb 2026 · Expires Feb 2029",
+      "date": "2026",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/Screenshot_20260704_125001.png",
+      "url": "Credential ID f8676ac5-e011-464f-b08a-69b3de7ac134",
+      "category": "certification"
+    },
+    {
+      "id": "cmr5y3ymb0002jy04kr9fzbvw",
+      "name": "Mastercard - Cybersecurity Job Simulation",
+      "issuer": "Issued Apr",
+      "date": "2026",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/Screenshot_20260704_124402.png",
+      "url": "https://www.theforage.com/completion-certificates/mfxGwGDp6WkQmtmTf/vcKAB5yYAgvemepGQ_mfxGwGDp6WkQmtmTf_69e3ea2b615bf88e8854f3a1_1776547785032_completion_certificate.pdf",
+      "category": "certification"
+    },
+    {
+      "id": "cmrtiy8il0001k00497a6ahea",
+      "name": "GRC Fundamentals",
+      "issuer": "Issued July",
+      "date": "2026",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/128920-s3tyvjFAdc5aYCePjRr9T7pJ1UX9iv.jpg",
+      "url": "https://certs.cyberexam.io/verify/768fa328-9e16-4330-92d5-63ffc831c11b",
+      "category": "certification"
+    },
+    {
+      "id": "cmrkh0vvf0000lj04e8bbx2hk",
+      "name": "Gemini Certified Educator",
+      "issuer": "Issued July",
+      "date": "2026",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/121872.jpg",
+      "url": "https://edu.google.accredible.com/e8df0bdf-d477-48f2-91cc-31ce000c6f8a#acc.6twWmqIc",
+      "category": "certification"
+    },
+    {
+      "id": "cmrunln6v0000la0444svik76",
+      "name": "Cumlaude WEB3",
+      "issuer": "Issued May",
+      "date": "2026",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/122044-P34njdabKNPBVsn1KVdqNBZK3MKIFE.jpg",
+      "url": null,
+      "category": "award"
+    },
+    {
+      "id": "cmsxlgeqv0000jq04g26vye1d",
+      "name": "GUNA Cybersecurity ",
+      "issuer": "Issued August",
+      "date": "2026",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/screenshot_20260818_015308-6kKwvZql0xEGSS2vKmJXbZbCef7o9o.png",
+      "url": null,
+      "category": "certification"
+    },
+    {
+      "id": "cmuejtkbv0000jy04i6wp0don",
+      "name": "Certified Cyber Sentinel Secure Batch 3",
+      "issuer": "Issued August",
+      "date": "2026",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/screenshot_20260924_031657-EZTomO3VKNbtoIkqT5yq4m4TC6wmmH.png",
+      "url": "https://xcode.co.id/cekkodesertifikat",
+      "category": "certification"
+    },
+    {
+      "id": "cmr5xop6q0000jy04wzj4j6lo",
+      "name": "Vulnerability Report and Responsible Disclosure Appreciation",
+      "issuer": "Issued May",
+      "date": "2026",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/Screenshot_20260704_124025.png",
+      "url": "Credential ID 01.06/2026",
+      "category": "certification"
+    }
+  ],
+  "project": [
+    {
+      "id": "public-project-0",
+      "title": "SOC - Wazuh SIEM Implementation",
+      "description": "Built a Security Operations Center (SOC)  using Wazuh 4.7.5 as SIEM for threat monitoring and detection. Infrastructure includes an Ubuntu 22.04 Wazuh server, a Windows 10 VM with Wazuh Agent and Sysmon for endpoint monitoring, and Parrot OS as the attacker machine. Simulated attacks (Nmap scanning, Hydra brute force, registry & firewall tampering) to test detection capability, then documented findings in a formal incident report (INC-2026-001) with MITRE ATT&CK mapping.",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/images.jpeg",
+      "techStack": "Wazuh, Sysmon, Ubuntu Server, Windows 10, Parrot OS, Nmap, Hydra, MITRE ATT&CK",
+      "demoUrl": "https://www.linkedin.com/posts/zhico-pradita-6763432b2_security-incident-report-ugcPost-7472601149871722496-G2Pz/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEsoH_oB7XmayxeVlOUP6EW8_ZPZz0gK7xc",
+      "githubUrl": null
+    },
+    {
+      "id": "public-project-1",
+      "title": "Phishing Incident Response ",
+      "description": "Conducted an incident response for a phishing attack (INC-2026-002) as Security Analyst at Zivratech. Performed email header analysis, indicator-of-compromise identification, and automated risk scoring using a custom-built tool (email_analyzer.py) integrated with the VirusTotal API. Findings were documented in a professional PDF report (generated via ReportLab) including MITRE ATT&CK mapping and evidence screenshots.",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/gmail-forensics.png",
+      "techStack": "Python, VirusTotal API, ReportLab, MITRE ATT&CK, Email Header Analysis",
+      "demoUrl": "https://www.linkedin.com/posts/zhico-pradita-6763432b2_inc-2026-002phishingreportzhicopradita-ugcPost-7475364326850080768-EcS7/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEsoH_oB7XmayxeVlOUP6EW8_ZPZz0gK7xc",
+      "githubUrl": null
+    },
+    {
+      "id": "public-project-2",
+      "title": "SKY HAUS Point of Sale",
+      "description": "A modern, fully responsive web application built to handle fast-paced retail transactions. Key features include:\n1. Real-time cart management and stock synchronization.\n2. Hardware integration with Bluetooth Thermal Printers via RawBT for instant receipt generation.\n3. Role-Based Access Control (RBAC) separating Admin dashboard and Cashier operations.\n4. Automated financial analytics, EDC/QRIS payment tracking, and dynamic report generation (CSV/PDF).\n5. Implemented transaction voiding with automated stock restoration and secure API endpoints.",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/logoskyhaus-0GocjosovLKoEbvJaUuKJIVBpBOO29.png",
+      "techStack": "Next.js, React, TypeScript, Prisma ORM, PostgreSQL, NextAuth.",
+      "demoUrl": null,
+      "githubUrl": "https://github.com/mayleneee01/pos-skyhaus.git"
+    },
+    {
+      "id": "public-project-3",
+      "title": "Black Box Penetration Test: RuangWarta News Portal : Critical Credential Exposure",
+      "description": "Conducted black-box penetration testing on a news portal web application (RuangWarta) within an isolated local lab environment, simulating an attacker's perspective without internal access or information. The methodology followed the OWASP Testing Guide, covering reconnaissance, scanning, vulnerability mapping, and manual exploitation. Key finding: hardcoded admin credentials in a publicly accessible client-side JavaScript file, resulting in a full compromise of the administration panel. The vulnerability was rated CRITICAL with a CVSS 3.1 score of 9.8. Deliverable: a professional report comprising an executive summary, proof of concept, CVSS scoring, and technical remediation recommendations.",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/pentest.jpg",
+      "techStack": "nmap, whatweb, curl, feroxbuster, ffuf, Burp Suite, Browser DevTools, manual JS code audit",
+      "demoUrl": "https://www.linkedin.com/posts/zhico-pradita-6763432b2_black-box-penetration-test-ruangwarta-news-ugcPost-7479165517413367808-Nvt6/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEsoH_oB7XmayxeVlOUP6EW8_ZPZz0gK7xc",
+      "githubUrl": null
+    },
+    {
+      "id": "public-project-4",
+      "title": "News Portal Website",
+      "description": "A modern, responsive, and interactive news portal web application featuring a high-contrast editorial design. Built to deliver a seamless news consumption and content management experience.\n\nKey Features:\n- Breaking news animated ticker and featured lead-story hero section\n- Real-time search and dynamic category filtering\n- Interactive article reader with like system and live user comments\n- Personal reading list management using LocalStorage-backed bookmarks\n- Interactive sidebar widgets (trending topics, weather, and student polling)\n- Hidden Editorial Portal with Role-Based Access Control (Admin & Editor) for complete article CRUD operations and comment moderation\n- Mobile-first responsive layout with dark/light mode toggle",
+      "image": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/screenshot_20261106_051223-sKZqvWLqJh1me8R6kULFMjhTaDJvvC.png",
+      "techStack": "React.js, Vite, Tailwind CSS, Lucide React, LocalStorage API",
+      "demoUrl": "https://ldop.vercel.app/",
+      "githubUrl": "https://github.com/mayleneee01/ldop-rising-star.git"
+    }
+  ],
+  "skill": [
+    {
+      "id": "public-skill-0",
+      "name": "Penetration Testing",
+      "category": "OFFENSIVE SECURITY",
+      "icon": "Target"
+    },
+    {
+      "id": "public-skill-1",
+      "name": "SQL Injection",
+      "category": "OFFENSIVE SECURITY",
+      "icon": "Database"
+    },
+    {
+      "id": "public-skill-2",
+      "name": "Red Teaming",
+      "category": "OFFENSIVE SECURITY",
+      "icon": "Bug"
+    },
+    {
+      "id": "public-skill-3",
+      "name": "Web Application Exploitation",
+      "category": "OFFENSIVE SECURITY",
+      "icon": "CodeXml"
+    },
+    {
+      "id": "public-skill-4",
+      "name": "Vulnerability Assessment",
+      "category": "OFFENSIVE SECURITY",
+      "icon": "Globe"
+    },
+    {
+      "id": "public-skill-5",
+      "name": "Reconnaissance & OSINT",
+      "category": "OFFENSIVE SECURITY",
+      "icon": "FileSearch"
+    },
+    {
+      "id": "public-skill-6",
+      "name": "Incident Response",
+      "category": "DEFENSIVE SECURITY",
+      "icon": "Search"
+    },
+    {
+      "id": "public-skill-7",
+      "name": "Network Security",
+      "category": "DEFENSIVE SECURITY",
+      "icon": "Network"
+    },
+    {
+      "id": "public-skill-8",
+      "name": "Log Monitoring & Analysis",
+      "category": "DEFENSIVE SECURITY",
+      "icon": "Monitor"
+    },
+    {
+      "id": "public-skill-9",
+      "name": "Malware Analysis",
+      "category": "INVESTIGATION & ANALYSIS",
+      "icon": "Network"
+    },
+    {
+      "id": "public-skill-10",
+      "name": "Email Investigation & Phishing Analysis",
+      "category": "INVESTIGATION & ANALYSIS",
+      "icon": "Monitor"
+    },
+    {
+      "id": "public-skill-11",
+      "name": "Networking",
+      "category": "OTHER SKILLS",
+      "icon": "Network"
+    },
+    {
+      "id": "public-skill-12",
+      "name": "Backend & Logic",
+      "category": "OTHER SKILLS",
+      "icon": "CodeXml"
+    }
+  ]
+}

@@ -2,13 +2,16 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import Link from 'next/link';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const [shown, setShown] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +33,7 @@ export default function LoginPage() {
         try {
           const data = await res.json();
           errorMessage = data.error || errorMessage;
-        } catch (jsonErr) {
+        } catch {
           errorMessage = `Server Error (${res.status})`;
         }
         setError(errorMessage);
@@ -44,37 +47,27 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black">
-      <div className="glass p-8 rounded-2xl w-full max-w-md">
-        <div className="flex flex-col items-center mb-8">
-          <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
-            <Lock size={28} className="text-white" />
+    <main className="sign-in">
+      <div>
+        <Image src="/zhico-itera.webp" alt="Zhico Pradita" width={76} height={76} />
+        <h1>Portfolio admin</h1>
+        <p>Sign in to manage your portfolio.</p>
+        <form onSubmit={handleLogin}>
+          <label htmlFor="password">Password</label>
+          <div className="password-field">
+            <input id="password" type={shown ? 'text' : 'password'} autoComplete="current-password"
+              value={password} onChange={event => setPassword(event.target.value)} required />
+            <button type="button" aria-label={shown ? 'Hide password' : 'Show password'} onClick={() => setShown(!shown)}>
+              {shown ? <EyeOff size={19} /> : <Eye size={19} />}
+            </button>
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-widest">ADMIN LOGIN</h1>
-        </div>
-        
-        <form onSubmit={handleLogin} className="flex flex-col gap-6">
-          {error && <div className="text-red-400 text-sm text-center bg-red-900/20 py-2 rounded">{error}</div>}
-          <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-gray-400">Password</label>
-            <input 
-              type="password" 
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white/50 transition-colors" 
-              placeholder="••••••••" 
-              required
-            />
-          </div>
-          <button 
-            type="submit" 
-            disabled={loading}
-            className="bg-white text-black font-bold tracking-wide py-3 px-6 rounded-lg hover:bg-gray-200 transition-colors mt-2 disabled:opacity-70"
-          >
-            {loading ? 'AUTHENTICATING...' : 'LOGIN'}
+          {error && <p role="alert">{error}</p>}
+          <button type="submit" className="solid" disabled={loading}>
+            {loading ? 'Signing in…' : 'Sign in'} <ArrowRight size={17} />
           </button>
         </form>
+        <Link href="/"><ArrowLeft size={16} />Back to portfolio</Link>
       </div>
-    </div>
+    </main>
   );
 }

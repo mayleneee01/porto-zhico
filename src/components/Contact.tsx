@@ -1,5 +1,6 @@
 'use client';
 
+import SectionTitle from './SectionTitle';
 import FadeIn from './FadeIn';
 import { Mail, Phone, MapPin, Send, CheckCircle, XCircle } from 'lucide-react';
 import { useState, useRef } from 'react';
@@ -73,17 +74,14 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 relative z-10" style={{ backgroundColor: 'var(--section-alt-bg)' }}>
-      <div className="container mx-auto px-6 max-w-6xl">
-        <FadeIn direction="up">
-          <h2 className="text-4xl font-bold mb-16 tracking-wider text-center" style={{ color: 'var(--text-primary)' }}>HIRE ME</h2>
-        </FadeIn>
-        
+    <section id="contact" className="chapter">
+      <div className="content-width">
+        <SectionTitle>Contact</SectionTitle>
         <div className="flex flex-col lg:flex-row gap-12">
           <FadeIn direction="right" className="w-full lg:w-1/3 space-y-6">
-            <h3 className="text-2xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>Get In Touch</h3>
+            <h3 className="text-2xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>Get in touch</h3>
             <p className="font-light mb-8" style={{ color: 'var(--text-secondary)' }}>
-              Interested in collaborating or have any questions? Feel free to reach out to me. I am always open to discussing new projects, creative ideas, or opportunities.
+              Have a project in mind or an opening on your security team? Send me a message.
             </p>
             
             <div className="flex items-center gap-4" style={{ color: 'var(--text-secondary)' }}>
@@ -132,7 +130,7 @@ export default function Contact() {
               </div>
             )}
 
-            <form ref={formRef} onSubmit={handleSubmit} className="glass p-8 rounded-2xl flex flex-col gap-6">
+            <form ref={formRef} onSubmit={handleSubmit} className="glass p-5 md:p-8 rounded-2xl flex flex-col gap-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
                   <label htmlFor="contact-name" className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Name</label>
@@ -217,7 +215,7 @@ export default function Contact() {
                     SENDING...
                   </>
                 ) : (
-                  <>SEND MESSAGE <Send size={18} /></>
+                  <>Send message <Send size={18} /></>
                 )}
               </button>
             </form>

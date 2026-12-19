@@ -1,37 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Share_Tech_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import "@fontsource/share-tech-mono/latin-400.css";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const cyberFont = Share_Tech_Mono({
-  weight: "400",
-  variable: "--font-cyber",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Zhico Pradita Portfolio",
   description: "Official portfolio of Zhico Pradita, an Informatics student at ITERA specializing in Cybersecurity.",
-};
-
-
-import type { Viewport } from 'next';
-
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({
@@ -42,8 +18,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       data-theme="dark"
-      className={`${geistSans.variable} ${geistMono.variable} ${cyberFont.variable} h-full antialiased`}
+      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col overflow-x-hidden">
