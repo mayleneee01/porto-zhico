@@ -8,6 +8,9 @@ import ThemeProvider from "@/components/ThemeProvider";
 export const metadata: Metadata = {
   title: "Zhico Pradita Portfolio",
   description: "Official portfolio of Zhico Pradita, an Informatics student at ITERA specializing in Cybersecurity.",
+  verification: {
+    google: "dVFhlaDd59xc-BxxlOsVphaqncYg6wO9Qk9EvM5sLgQ",
+  },
 };
 
 export default function RootLayout({

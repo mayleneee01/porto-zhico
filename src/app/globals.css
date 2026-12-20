@@ -814,7 +814,7 @@ html:has(.work-dialog[open]) { overflow: hidden; }
   .portfolio { padding-bottom: calc(105px + env(safe-area-inset-bottom)); }
   #home { padding: 78px 0 108px; }
   .portrait-frame { height: clamp(218px,36svh,350px); max-height: 76vw; margin: -16px auto -14px; }
-  .portfolio-title { font-size: 13.3vw; letter-spacing: .035em; text-indent: .035em; -webkit-text-stroke-width: 1px; }
+  .portfolio-title { font-size: clamp(48px, 12.2vw, 66px); letter-spacing: .015em; text-indent: .015em; line-height: 1.05; -webkit-text-stroke-width: 1px; }
   .hero-stack h1 { font-size: min(13.5vw,76px); }
   .specialty { font-size: clamp(15px,4.3vw,20px); margin-top: 10px; }
   .hero-actions { gap: 10px; margin-top: 24px; }
@@ -866,6 +866,10 @@ html:has(.work-dialog[open]) { overflow: hidden; }
   .credential h3 { font-size: 15px; }
   .credential p { font-size: 13px; }
 
+}
+
+@media (max-width: 360px) {
+  .portfolio-title { font-size: 46px; letter-spacing: 0; text-indent: 0; }
 }
 @media (max-width: 365px) {
   .hero-actions a { padding-inline: 10px; font-size: 12px; }
