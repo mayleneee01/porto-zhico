@@ -42,6 +42,12 @@ const brands: Record<string, [string, string]> = {
   ghidra: ['ghidra', '#a63936'],
   awscli: ['awscli', '#232f3e'],
   azurecli: ['azurecli', '#0078d4'],
+  gdb: ['gdb', '#e34f26'],
+  hydra: ['hydra', '#5b6e91'],
+  johntheripper: ['johntheripper', '#c7a342'],
+  reconng: ['reconng', '#4e8d7c'],
+  subfinder: ['subfinder', '#6b8cc7'],
+  tcpdump: ['tcpdump', '#6d8a96'],
 };
 
 function ToolMark({ tool }: { tool: PortfolioEntry<Tool> }) {
