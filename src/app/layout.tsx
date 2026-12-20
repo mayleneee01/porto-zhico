@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   title: "Zhico Pradita Portfolio",
   description: "Official portfolio of Zhico Pradita, an Informatics student at ITERA specializing in Cybersecurity.",
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
+    icon: "/favicon.ico?v=3",
+    shortcut: "/favicon.ico?v=3",
     apple: "/icon.png",
   },
   verification: {
