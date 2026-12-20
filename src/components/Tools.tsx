@@ -57,9 +57,14 @@ function ToolMark({ tool }: { tool: PortfolioEntry<Tool> }) {
     const [file, color] = brand;
     return (
       <span className="tool-mark" style={{ '--brand': color } as CSSProperties}>
-        {file.includes('.')
-          ? <Image src={'/tools/' + file} width={36} height={36} alt="" unoptimized />
-          : <i style={{ maskImage: 'url(/tools/' + file + '.svg)' }} />}
+        <Image
+          src={'/tools/' + (file.includes('.') ? file : file + '.svg')}
+          width={40}
+          height={36}
+          alt={tool.name + ' logo'}
+          unoptimized
+          style={{ objectFit: 'contain' }}
+        />
       </span>
     );
   }
