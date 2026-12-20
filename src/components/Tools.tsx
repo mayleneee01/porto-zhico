@@ -24,30 +24,30 @@ const brands: Record<string, [string, string]> = {
   wazuh: ['wazuh.webp', '#458af0'],
   openvpn: ['openvpn', '#f88423'],
   docker: ['docker', '#2496ed'],
-  virtualbox: ['virtualbox', '#183a61'],
+  virtualbox: ['virtualbox', '#559de6'],
   postgresql: ['postgresql', '#4169e1'],
   redis: ['redis', '#d82c20'],
   nginx: ['nginx', '#009639'],
   apache: ['apache', '#d22128'],
-  openssl: ['openssl', '#721412'],
+  openssl: ['openssl', '#ed6572'],
   git: ['git', '#f05032'],
   nodejs: ['nodejs', '#5fa04e'],
-  rust: ['rust', '#a63d2f'],
-  hashcat: ['hashcat', '#171717'],
+  rust: ['rust', '#dc815c'],
+  hashcat: ['hashcat', '#d9e1eb'],
   go: ['go', '#00add8'],
   sqlite: ['sqlite', '#0f80cc'],
-  aircrackng: ['aircrackng', '#4cb5a5'],
-  shodan: ['shodan', '#f05032'],
-  maltego: ['maltego', '#e6a329'],
-  ghidra: ['ghidra', '#a63936'],
-  awscli: ['awscli', '#232f3e'],
-  azurecli: ['azurecli', '#0078d4'],
-  gdb: ['gdb', '#e34f26'],
-  hydra: ['hydra', '#5b6e91'],
-  johntheripper: ['johntheripper', '#c7a342'],
-  reconng: ['reconng', '#4e8d7c'],
-  subfinder: ['subfinder', '#6b8cc7'],
-  tcpdump: ['tcpdump', '#6d8a96'],
+  aircrackng: ['aircrackng.png', '#4cb5a5'],
+  shodan: ['shodan.png', '#f05032'],
+  maltego: ['maltego.png', '#e6a329'],
+  ghidra: ['ghidra.svg', '#a63936'],
+  awscli: ['awscli.svg', '#232f3e'],
+  azurecli: ['azurecli.svg', '#0078d4'],
+  gdb: ['gdb.svg', '#e34f26'],
+  hydra: ['hydra.png', '#5b6e91'],
+  johntheripper: ['johntheripper.png', '#c7a342'],
+  reconng: ['reconng.png', '#4e8d7c'],
+  subfinder: ['subfinder.svg', '#6b8cc7'],
+  tcpdump: ['tcpdump.svg', '#6d8a96'],
 };
 
 function ToolMark({ tool }: { tool: PortfolioEntry<Tool> }) {
@@ -57,14 +57,9 @@ function ToolMark({ tool }: { tool: PortfolioEntry<Tool> }) {
     const [file, color] = brand;
     return (
       <span className="tool-mark" style={{ '--brand': color } as CSSProperties}>
-        <Image
-          src={'/tools/' + (file.includes('.') ? file : file + '.svg')}
-          width={40}
-          height={36}
-          alt={tool.name + ' logo'}
-          unoptimized
-          style={{ objectFit: 'contain' }}
-        />
+        {file.includes('.')
+          ? <Image src={'/tools/' + file} width={36} height={36} alt="" unoptimized />
+          : <i aria-hidden="true" style={{ maskImage: 'url(/tools/' + file + '.svg)' }} />}
       </span>
     );
   }

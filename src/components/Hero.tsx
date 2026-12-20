@@ -3,6 +3,7 @@
 import { useRef, useEffect } from 'react';
 import { ArrowDownRight } from 'lucide-react';
 import Image from 'next/image';
+import PortfolioTitle from './PortfolioTitle';
 import FadeIn from './FadeIn';
 import ResumeDownload from './ResumeDownload';
 
@@ -50,7 +51,7 @@ export default function Hero() {
       <div className="hero-shade" aria-hidden="true" />
       <div className="hero-stack">
         <FadeIn delay={0.05}>
-          <p className="portfolio-title">Portfolio</p>
+          <PortfolioTitle />
         </FadeIn>
         <FadeIn className="portrait-frame" delay={0.15}>
           <div className="portrait-dial" aria-hidden="true" />
