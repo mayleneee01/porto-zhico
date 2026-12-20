@@ -535,6 +535,54 @@
       "name": "Backend & Logic",
       "category": "OTHER SKILLS",
       "icon": "CodeXml"
+    },
+    {
+      "id": "evidence-skill-1",
+      "name": "SIEM Implementation",
+      "category": "DEFENSIVE SECURITY",
+      "icon": "ShieldCheck"
+    },
+    {
+      "id": "evidence-skill-2",
+      "name": "Endpoint Monitoring",
+      "category": "DEFENSIVE SECURITY",
+      "icon": "MonitorCheck"
+    },
+    {
+      "id": "evidence-skill-3",
+      "name": "Threat Hunting",
+      "category": "DEFENSIVE SECURITY",
+      "icon": "ScanSearch"
+    },
+    {
+      "id": "evidence-skill-4",
+      "name": "IoC Analysis",
+      "category": "INVESTIGATION & ANALYSIS",
+      "icon": "Fingerprint"
+    },
+    {
+      "id": "evidence-skill-5",
+      "name": "Security Incident Reporting",
+      "category": "INVESTIGATION & ANALYSIS",
+      "icon": "FileText"
+    },
+    {
+      "id": "evidence-skill-6",
+      "name": "Authentication Security Testing",
+      "category": "OFFENSIVE SECURITY",
+      "icon": "KeyRound"
+    },
+    {
+      "id": "evidence-skill-7",
+      "name": "OWASP Testing Methodology",
+      "category": "OFFENSIVE SECURITY",
+      "icon": "Shield"
+    },
+    {
+      "id": "evidence-skill-8",
+      "name": "API Integration",
+      "category": "OTHER SKILLS",
+      "icon": "Workflow"
     }
   ]
 }

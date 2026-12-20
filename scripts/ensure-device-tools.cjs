@@ -28,6 +28,28 @@ async function main() {
     } else {
       console.log('Portfolio tools already present');
     }
+    const skillNames = preview.skill.map(skill => skill.name);
+    const presentSkills = await db.skill.findMany({
+      where: { name: { in: skillNames } },
+      select: { name: true },
+    });
+    const knownSkills = new Set(presentSkills.map(skill => skill.name.toLocaleLowerCase()));
+    const maxSkill = await db.skill.aggregate({ _max: { order: true } });
+    let skillOrder = (maxSkill._max.order ?? -1) + 1;
+    const newSkills = preview.skill
+      .filter(skill => !knownSkills.has(skill.name.toLocaleLowerCase()))
+      .map(skill => ({
+        name: skill.name,
+        icon: skill.icon ?? null,
+        category: skill.category ?? 'OTHER SKILLS',
+        order: skillOrder++,
+      }));
+    if (newSkills.length) {
+      await db.skill.createMany({ data: newSkills });
+      console.log(`Added ${newSkills.length} portfolio skills`);
+    } else {
+      console.log('Portfolio skills already present');
+    }
   } finally {
     await db.$disconnect();
   }
