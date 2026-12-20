@@ -64,6 +64,156 @@
       "id": "cmw4lsvka0005jr08mz4r1qvr",
       "name": "Open VPN",
       "icon": "https://l9mlcynyuoaowsz4.public.blob.vercel-storage.com/openvpn_104297-PuF6qzCPbCjfaB7BnVLttxf58dZKzv.webp"
+    },
+    {
+      "id": "device-1",
+      "name": "Docker",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-2",
+      "name": "GDB",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-3",
+      "name": "Ghidra",
+      "icon": null,
+      "category": "Security testing"
+    },
+    {
+      "id": "device-4",
+      "name": "Hashcat",
+      "icon": null,
+      "category": "Security testing"
+    },
+    {
+      "id": "device-5",
+      "name": "Hydra",
+      "icon": null,
+      "category": "Security testing"
+    },
+    {
+      "id": "device-6",
+      "name": "John the Ripper",
+      "icon": null,
+      "category": "Security testing"
+    },
+    {
+      "id": "device-7",
+      "name": "Git",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-8",
+      "name": "Node.js",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-9",
+      "name": "Go",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-10",
+      "name": "Rust",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-11",
+      "name": "Apache",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-12",
+      "name": "Nginx",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-13",
+      "name": "PostgreSQL",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-14",
+      "name": "Redis",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-15",
+      "name": "SQLite",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-16",
+      "name": "OpenSSL",
+      "icon": null,
+      "category": "Security testing"
+    },
+    {
+      "id": "device-17",
+      "name": "tcpdump",
+      "icon": null,
+      "category": "Network & monitoring"
+    },
+    {
+      "id": "device-18",
+      "name": "AWS CLI",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-19",
+      "name": "Azure CLI",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-20",
+      "name": "VirtualBox",
+      "icon": null,
+      "category": "Development & systems"
+    },
+    {
+      "id": "device-21",
+      "name": "Aircrack-ng",
+      "icon": null,
+      "category": "Security testing"
+    },
+    {
+      "id": "device-22",
+      "name": "Shodan",
+      "icon": null,
+      "category": "Security testing"
+    },
+    {
+      "id": "device-23",
+      "name": "Maltego",
+      "icon": null,
+      "category": "Security testing"
+    },
+    {
+      "id": "device-24",
+      "name": "Recon-ng",
+      "icon": null,
+      "category": "Security testing"
+    },
+    {
+      "id": "device-25",
+      "name": "Subfinder",
+      "icon": null,
+      "category": "Security testing"
     }
   ],
   "experience": [

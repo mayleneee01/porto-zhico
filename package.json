@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/serve.cjs dev",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && node scripts/ensure-device-tools.cjs && next build",
     "db:deploy": "prisma db push",
     "start": "node scripts/serve.cjs start",
     "lint": "eslint",
