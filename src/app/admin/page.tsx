@@ -37,22 +37,22 @@ export default async function AdminDashboard() {
         <div className="panel">
           <h2>Portfolio content</h2>
           {Object.entries(sections).map(([key, section]) => (
-            <Link className="overview-row" key={key} href={section.path}>
+            <a className="overview-row" key={key} href={section.path}>
               <section.icon size={20} />
               <span>{section.title}</span>
               <strong>{counts[key as keyof typeof counts]}</strong>
               <ChevronRight size={16} />
-            </Link>
+            </a>
           ))}
         </div>
         <div className="panel">
           <h2>Selected projects</h2>
           {projects.map(project => (
-            <Link href={'/admin/projects?edit=' + encodeURIComponent(project.id)} key={project.id} className="overview-row">
+            <a href={'/admin/projects?edit=' + encodeURIComponent(project.id)} key={project.id} className="overview-row">
               {project.image ? <Image src={project.image} alt="" width={56} height={44} /> : <FolderKanban size={20} />}
               <span>{project.title}<small>{project.techStack}</small></span>
               <ChevronRight size={16} />
-            </Link>
+            </a>
           ))}
           {!projects.length && <p>No projects yet.</p>}
           <Link className="text-link" href="/admin/projects">Manage projects <ArrowUpRight size={16} /></Link>

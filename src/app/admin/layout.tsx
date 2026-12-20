@@ -35,7 +35,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="admin workspace" onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}>
       <header>
-        <Link href="/admin" onClick={() => setOpen(false)}>Portfolio admin</Link>
+        <a href="/admin" onClick={() => setOpen(false)}>Portfolio admin</a>
         <button aria-expanded={open} aria-controls="sidebar" aria-label="Menu" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </button>
@@ -48,10 +48,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
         <nav aria-label="Admin">
           {navigation.map(({ title, path, icon: Icon }) => (
-            <Link key={path} href={path} aria-current={pathname === path ? 'page' : undefined}
+            <a key={path} href={path} aria-current={pathname === path ? 'page' : undefined}
               onClick={() => setOpen(false)}>
               <Icon size={19} />{title}
-            </Link>
+            </a>
           ))}
         </nav>
         <div className="sidebar-actions">
