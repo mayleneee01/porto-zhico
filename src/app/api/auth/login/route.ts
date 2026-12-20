@@ -11,7 +11,13 @@ export async function POST(request: Request) {
       const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
       const session = await encrypt({ role: 'admin', expires });
 
-      (await cookies()).set('admin_token', session, { expires, httpOnly: true });
+      (await cookies()).set('admin_token', session, {
+        expires,
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/',
+      });
 
       return NextResponse.json({ success: true }, { status: 200 });
     } else {
